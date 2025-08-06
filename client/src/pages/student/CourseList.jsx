@@ -18,7 +18,7 @@ const CourseList = () => {
       input ? 
         setFilteredCourse(
           tempCourses.filter(
-            item=>item.courseTitle.toLowerCase().include(input.toLowerCase())
+            item=>item.courseTitle.toLowerCase().includes(input.toLowerCase())
           )
         ) 
       : setFilteredCourse(tempCourses)

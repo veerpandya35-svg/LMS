@@ -6,6 +6,7 @@ import { assets } from '../../assets/assets'
 import Footer from '../../components/student/Footer'
 import Youtube from 'react-youtube'
 import YouTube from 'react-youtube'
+import humanizeDuration from 'humanize-duration'
 
 const CourseDetails = () => {
   const {id}=useParams()
@@ -15,16 +16,16 @@ const CourseDetails = () => {
 
   const[playerData, setPlayerData]=useState(null)
 
-  const {allCourse, calculateRating,calculateNoOfLectures, 
+  const {allCourses, calculateRating,calculateNoOfLectures, 
     calculateCourseDuration, calculateChapterTime, currency}=useContext(AppContext)
 
   const fetchCourseData =async ()=>{
-    const findCourse=allCourse?.find(course => course._id === id)
+    const findCourse=allCourses?.find(course => course._id === id)
     setCourseData(findCourse);
   }
   useEffect(()=>{
     fetchCourseData()
-  },[allCourse,id])
+  },[allCourses,id])
 
   const toggleSection=(index)=>{
     setOpenSections((prev)=>(
@@ -67,7 +68,7 @@ const CourseDetails = () => {
           <div className='pt-8 text-gray-800'>
             <h2 className='text-xl font-semibold'>Course Structure</h2>
             <div className='pt-5'>
-                {courseData.courseContent.map((chapter,index)=>(
+                {courseData.courseContent?.map((chapter,index)=>(
                   <div key={index} className='border border-gray-300 bg-white 
                   mb-2 rounded'>
                     <div className='flex items-center justify-between px-4 py-3
@@ -127,7 +128,7 @@ const CourseDetails = () => {
             <p className='text-red-500'><span className='font-medium'>5 days</span> left at this price!</p>
           </div>
 
-          <div className='flex gap-3 items0center pt-2'>
+          <div className='flex gap-3 items-center pt-2'>
             <p className='text-gray-800 md:text-4xl text-2xl font-semibold'>
               {currency} {(courseData.coursePrice - courseData.discount * 
               courseData.coursePrice / 100).toFixed(2)}</p>

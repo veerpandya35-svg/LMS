@@ -15,13 +15,19 @@ const Player = () => {
   const[openSections, setOpenSections]=useState({})
   const[playerData, setPlayerData]=useState(null)
 
-  const getCourseData=()=>{
-    enrolledCourses.map((course)=>{
-      if(course._id === courseId){
-        setCourseData(course)
-      }
-    })
-  }
+  // const getCourseData=()=>{
+  //   enrolledCourses.map((course)=>{
+  //     if(course._id === courseId){
+  //       setCourseData(course)
+  //     }
+  //   })
+  // }
+
+  const getCourseData = () => {
+  const course = enrolledCourses.find(course => course._id === courseId);
+  if (course) setCourseData(course);
+}
+
 
   const toggleSection=(index)=>{
     setOpenSections((prev)=>(
@@ -67,11 +73,11 @@ const Player = () => {
                                     text-gray-800 text-xs md:text-default'>
                                       <p>{lecture.lectureTitle}</p>
                                       <div className='flex gap-2'>
-                                        {lecture.lecture.lectureUrl && <p onClick={()=>setPlayerData({
-                                          ...lecture, chapter : index+1, lecture : i+1
+                                        {lecture.lecture.lectureUrl && (<p onClick={()=>setPlayerData({
+                                          ...lecture, chapter : index + 1, lecture : i + 1
                                         })}className='text-blue-500 
-                                        cursor-pointer'>Watch</p>}
-                                        <p>{humanizeDuration(lecture.lectureDuration *60*1000, {units:['h','m']})}</p>
+                                        cursor-pointer'>Watch</p>)}
+                                        <p>{humanizeDuration((lecture.lectureDuration || 0) * 60 * 1000, {units:['h','m']})}</p>
                                       </div>
                                     </div>
                                   </li>
@@ -94,13 +100,13 @@ const Player = () => {
             <YouTube videoId={playerData.lectureUrl.split('/').pop()} 
             iframeClassName='w-full aspect-video'/>
             <div className='flex justify-between items-center mt-1'>
-              <p>{playerData.chapter}{playerData.lecture}{playerData.lectureTitle}</p>
+              <p>{playerData.chapter}.{playerData.lecture} {playerData.lectureTitle}</p>
               <button className='text-blue-600'>{false ? 'Completed' : 'Mark Completed'}</button>
             </div>
           </div>
         )
         :
-        <img src={courseData ? courseData.courseThumbnail : ''} alt="" />
+        <img src={courseData ? courseData.courseThumbnail : ''} alt="Course Thumbnail" />
           }
       </div>
     </div>
